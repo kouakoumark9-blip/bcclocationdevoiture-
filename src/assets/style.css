@@ -580,3 +580,5 @@ footer .fcols a{transition:color .2s}
 .fsocial a,.totop{transition:background .2s,border-color .2s,color .2s}
 img{max-width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.svcdrop{min-width:330px}.svcdrop a{white-space:nowrap}

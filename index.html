@@ -586,6 +586,8 @@ footer .fcols a{transition:color .2s}
 .fsocial a,.totop{transition:background .2s,border-color .2s,color .2s}
 img{max-width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.svcdrop{min-width:330px}.svcdrop a{white-space:nowrap}
 </style></head><body id="top">
 <div id="home">
 <section class="hero"><div class="container" style="position:relative;z-index:2">
@@ -662,6 +664,7 @@ const ic={wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.
 /* ---------- LAYOUT ---------- */
 const I18N={en:{types:'Types de voitures',brands:'Marques',monthly:'Location mensuelle',prices:'Tarifs',about:'À propos',faq:'FAQ',contacts:'Contact',book:'Réserver'}};
 let LANG='en';
+const PRESTA=['Location de voitures VIP','Vente de voitures','Gestion de mission officielle et privée','Conciergerie','Gestion de flotte automobile','Mise à disposition de chauffeurs pro'];
 function header(active){const t=I18N[LANG];
  return `<header><div class="nav">
  <a class="logo" href="#top">${logoSVG()}</a>
@@ -669,7 +672,7 @@ function header(active){const t=I18N[LANG];
   <div class="mob"><a href="#top">Accueil</a></div>
   <div class="${active=='types'?'active':''}"><a href="#cars">${t.types}</a><div class="drop">${TYPES.map(x=>`<a href="#cars" data-type="${x}">${x}</a>`).join('')}</div></div>
   <div><a href="#brands">${t.brands}</a><div class="drop brands">${BRANDS.map(b=>`<a href="#cars" data-brand="${b}"><img class="bl" src="assets/logos/dd-${slug(b)}.png" alt="">${b}</a>`).join('')}</div></div>
-  <div><a href="#book">${t.monthly}</a></div>
+  <div><a href="#services">Prestations</a><div class="drop svcdrop">${PRESTA.map(x=>`<a href="https://wa.me/${BRAND.wa}?text=${encodeURIComponent('Bonjour BCC, je souhaite : '+x)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div></div>
   <div><a href="#cars">${t.prices}</a></div>
   <div><a href="#about">${t.about}</a></div>
   <div><a href="#faq">${t.faq}</a></div>
