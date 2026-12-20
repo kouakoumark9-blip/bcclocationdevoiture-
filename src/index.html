@@ -14,6 +14,7 @@
 <section class="s" id="cars"><div class="container">
  <div class="head"><div class="tabs" id="tabs"></div></div>
  <div class="grid" id="grid"></div></div></section>
+<section class="s" id="prestations"><div class="container"><div class="eyebrow center">Nos prestations</div><h2 class="title center">Un service <span>complet</span> pour vos déplacements</h2><p class="lead center" style="margin:0 auto 40px">Location, vente, missions, conciergerie, gestion de flotte et chauffeurs : découvrez chacune de nos prestations.</p><div class="pgrid" id="pgrid"></div></div></section>
 <section class="s" id="services"><div class="container"><div class="eyebrow center">Notre écosystème</div><h2 class="title center">Des services <span>premium intégrés</span></h2><p class="lead center" style="margin:0 auto 40px">Du premier appel à la restitution, nous prenons soin de chaque détail de votre mobilité à Abidjan.</p>
 <div class="svc"><div><h4>Service avec chauffeur</h4><p>Des chauffeurs professionnels et discrets pour vos déplacements d'affaires, événements et transferts aéroport, dans tous nos véhicules.</p></div>
 <div><h4>Livraison &amp; récupération</h4><p>Votre voiture livrée à votre hôtel, résidence ou aéroport, et récupérée à la fin de votre location.</p></div>
@@ -26,9 +27,10 @@
 <section class="s" id="faq"><div class="container faq"><div class="eyebrow">Bon à savoir</div><h2 class="title">Questions <span>fréquentes</span></h2><br><div id="faqs"></div></div></section>
 <section class="ctaband"><div class="container"><div class="eyebrow center dark">Mobilité d'exception</div><h2>Conduisez sans compromis</h2><p>Rendez-nous visite ou contactez directement nos conseillers sur WhatsApp pour réserver votre prochain véhicule de luxe à Abidjan.</p><a class="ctabtn" href="https://wa.me/2250701311010" target="_blank">Contacter nos experts</a></div></section>
 <section class="s" id="book" style="padding-top:0"><div class="container"><div class="four" style="grid-template-columns:1fr"><div class="box book" style="min-height:auto;max-width:520px;margin:auto" id="bookbox"></div></div></div></section>
-<script src="assets/app.js"></script>
+<script src="assets/presta.js"></script><script src="assets/app.js"></script>
 <script>
 mount();
+document.getElementById("pgrid").innerHTML=PRESTAS.map(p=>`<a class="pcard" href="${prestaLink(p.id)}"><img src="${imgUrl(p.img)}" alt="${p.name}" loading="lazy"><div><h3>${p.name}</h3><p>${p.tag}</p><em>Découvrir →</em></div></a>`).join("");
 const typesWith=TYPES.slice(1).filter(t=>CARS.some(c=>c.type==t));const tabs=['All',...typesWith];let cur='All',q='',brand='';
 document.getElementById('tabs').innerHTML=tabs.map(t=>`<button data-t="${t}" class="${t=='All'?'on':''}">${t=='All'?'Toutes':t}</button>`).join('');
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.t;brand='';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x==b));draw()});

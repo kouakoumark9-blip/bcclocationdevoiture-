@@ -45,7 +45,6 @@ const ic={wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.
 /* ---------- LAYOUT ---------- */
 const I18N={en:{types:'Types de voitures',brands:'Marques',monthly:'Location mensuelle',prices:'Tarifs',about:'À propos',faq:'FAQ',contacts:'Contact',book:'Réserver'}};
 let LANG='en';
-const PRESTA=['Location de voitures VIP','Vente de voitures','Gestion de mission officielle et privée','Conciergerie','Gestion de flotte automobile','Mise à disposition de chauffeurs pro'];
 function header(active){const t=I18N[LANG];
  return `<header><div class="nav">
  <a class="logo" href="index.html">${logoSVG()}</a>
@@ -53,7 +52,7 @@ function header(active){const t=I18N[LANG];
   <div class="mob"><a href="index.html">Accueil</a></div>
   <div class="${active=='types'?'active':''}"><a href="index.html#cars">${t.types}</a><div class="drop">${TYPES.map(x=>`<a href="index.html#cars" data-type="${x}">${x}</a>`).join('')}</div></div>
   <div><a href="index.html#brands">${t.brands}</a><div class="drop brands">${BRANDS.map(b=>`<a href="index.html#cars" data-brand="${b}"><img class="bl" src="assets/logos/dd-${slug(b)}.png" alt="">${b}</a>`).join('')}</div></div>
-  <div><a href="index.html#services">Prestations</a><div class="drop svcdrop">${PRESTA.map(x=>`<a href="https://wa.me/${BRAND.wa}?text=${encodeURIComponent('Bonjour BCC, je souhaite : '+x)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div></div>
+  <div><a href="index.html#prestations">Prestations</a><div class="drop svcdrop">${PRESTAS.map(x=>`<a href="prestation.html?s=${x.id}">${x.name}</a>`).join('')}</div></div>
   <div><a href="index.html#cars">${t.prices}</a></div>
   <div><a href="index.html#about">${t.about}</a></div>
   <div><a href="index.html#faq">${t.faq}</a></div>
