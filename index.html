@@ -622,6 +622,11 @@ img{max-width:100%}
 .pother a:hover{border-color:var(--gold);transform:translateY(-3px)}.pother b{color:#fff;font-size:15px;line-height:1.35}.pother small{color:#9a9a9a;font-size:12.5px}.pother em{font-style:normal;color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:auto}
 @media(max-width:1000px){.pgrid{grid-template-columns:1fr 1fr}.pother{grid-template-columns:1fr 1fr}.psteps{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.pgrid,.pwhy,.ptick,.pother,.psteps{grid-template-columns:1fr}.ph{grid-template-columns:1fr;gap:26px}.pcard img{height:190px}.ph-b .btn{width:100%;text-align:center}.pb{padding:36px 0}}
+/* le menu mobile (position:fixed) ne doit pas être piégé par un backdrop-filter */
+@media(max-width:1100px){header,header.scrolled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(5,5,5,.97)}}
+body:has(nav.menu.open) .mbar,body:has(nav.menu.open) .cookie,body:has(nav.menu.open) .float{display:none!important}
+@media(max-width:1100px){nav.menu{margin:0!important;left:0;right:0;width:auto}nav.menu.open{display:flex}}
+@media(max-width:1100px){nav.menu .svcdrop{display:block;min-width:0;padding:0 0 10px 14px}nav.menu .svcdrop a{white-space:normal;padding:11px 4px;font-size:14.5px;color:#d8d8d8;border:0}}
 </style></head><body id="top">
 <div id="home">
 <section class="hero"><div class="container" style="position:relative;z-index:2">
