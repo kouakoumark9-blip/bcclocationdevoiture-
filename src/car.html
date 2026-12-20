@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Location de voiture à Abidjan</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="stylesheet" href="assets/style.css"></head><body>
+<main class="cp"><div class="container" id="root" style="width:min(1180px,94%)"></div></main>
+<script src="assets/app.js"></script><script src="assets/book.js"></script>
+<script>
+mount();
+const id=new URLSearchParams(location.search).get('id');const c=CARS.find(x=>x.id==id)||CARS[3];
+if(c.thumbs)c.thumbs=c.thumbs;
+document.title='Louer '+c.name+' à Abidjan';
+const imgs=c.thumbs?[c.img,...c.thumbs.slice(1)]:[c.img];
+const slide=i=>`<img src="${imgUrl(imgs[i]||imgs[0])}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover">`;
+document.getElementById('root').innerHTML=`
+<div class="crumb"><a href="index.html">Accueil /</a> &nbsp;${c.name}</div>
+<div class="cwrap"><div class="gal"><div class="main" id="main">${slide(0)}</div>
+ <div class="thumbs" id="th" style="${c.thumbs?'':'display:none'}">${(c.thumbs||[c.img]).map((t,i)=>`<div class="${i?'':'on'}" data-i="${i}"><img src="${imgUrl(t)}" alt="" style="width:100%;height:100%;object-fit:cover"></div>`).join('')}</div></div>
+ <aside class="info"><h1>${c.name}</h1><div class="specs">
+ <span>Caution : <b class="y">Sans caution</b></span><span>Limite de km : <b class="y">${c.km} km</b></span>
+ <span>Km supplémentaire : <b>25 AED/km</b></span><span>Paiement : <b>Carte, espèces, crypto</b></span>
+ <span>Couleur : <b>${c.colorName||'Custom'}</b></span><span>Boîte : <b>Automatique</b></span>
+ <span>Type : <b>${c.type}</b></span><span>Moteur : <b>${c.engine}</b></span>
+ <span>Places : <b>${c.seats}</b></span><span>Portes : <b>${c.doors}</b></span>
+ <span>0-100 km/h : <b>${String(c.zero).replace(".",",")} s</b></span><span>Transmission : <b>${c.drive}</b></span>
+ <span>Carburant : <b>Essence</b></span><span>Bagages : <b>${c.lug}</b></span></div>
+ <div class="ip"><div><small>Journalier</small><b>${c.daily} AED</b></div><div><small>Hebdomadaire</small><b>Sur demande</b></div><div><small>Mensuel</small><b>Sur demande</b></div></div>
+ <div class="ib"><a class="wa" target="_blank" href="https://wa.me/${BRAND.wa}?text=${encodeURIComponent('Je souhaite louer '+c.name)}">WhatsApp</a><a href="tel:${BRAND.phone.replace(/\s/g,'')}">Appelez-nous</a><a class="bk" href="#cbook">Réserver</a></div></aside></div>
+<div class="four">
+ <div class="box"><h4>Documents requis</h4><h5 style="text-align:center;font-size:15px;margin-bottom:12px">Pour les touristes aux Émirats :</h5><ul><li>Passeport</li><li>Permis de conduire de votre pays</li><li>Permis de conduire international</li></ul><div class="gap"></div><h5 style="text-align:center">Pour les résidents des Émirats :</h5><ul><li>Permis de conduire des Émirats</li><li>Emirates ID (UAE Pass accepté selon les cas)</li></ul></div>
+ <div class="box"><h4>Conditions de location</h4><ul><li><b>Âge :</b> Plus de 18 ans</li><li><b>Carburant :</b> Le véhicule doit être restitué avec le même niveau de carburant qu'à la livraison</li><li><b>Salik :</b> 6 AED + TVA ou 8 AED + TVA par passage Salik (selon le tarif applicable).</li></ul><div class="gap"></div><h4 style="margin-bottom:8px">Sans caution</h4><ul><li>Les clients de 18 à 23 ans doivent verser une caution remboursable.</li><li>La caution est restituée sous 10 jours ouvrés après le retour du véhicule</li></ul></div>
+ <div class="box"><h4>Livraison</h4><ul><li><b>Dans Abidjan :</b> Aller-retour (livraison + récupération) : 100 AED<br>Aller simple (livraison ou récupération seule) : 50 AED</li><li><b>200 AED :</b> Aéroport Al Maktoum, aéroport de Sharjah, ville de Sharjah (aller simple).</li><li><b>1 000 AED :</b> Ajman, aéroport d'Abu Dhabi, Al Aïn, Fujairah, Ras el-Khaïmah (aller simple).</li></ul></div>
+ <div class="box book" id="cbook"></div></div>
+<div class="similar"><h2>Louer ${c.name} à Abidjan</h2><div class="grid" id="sim"></div></div>`;
+document.querySelectorAll('#th div').forEach(t=>t.onclick=()=>{document.querySelectorAll('#th div').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+ document.getElementById('main').innerHTML=slide(+t.dataset.i)});
+bookingForm("#cbook",c.name);
+document.getElementById('sim').innerHTML=CARS.filter(x=>x.id!=c.id).slice(0,3).map(carCard).join('');
+</script></body></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Location de voitures de luxe et de sport à Abidjan</title>
+<meta name="description" content="Louez des voitures premium, de luxe et de sport à Abidjan. Sans caution, location flexible à la journée, à la semaine ou au mois.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="stylesheet" href="assets/style.css"></head><body>
+<section class="hero"><div class="container" style="position:relative;z-index:2">
+ <h1 id="h1"><span>Location de voitures de luxe</span> et de sport à Abidjan</h1>
+ <h1 style="display:none"></h1>
+ 
+ <div class="search"><div class="sbox"><select class="loc" id="loc" aria-label="Lieu"><option>Abidjan</option><option>Cocody</option><option>Plateau</option><option>Marcory</option><option>Zone 4</option><option>Riviera</option></select><input id="q" placeholder="Rechercher une voiture"><button id="go">→</button></div><button class="btn-big" onclick="location.hash='#cars'">Voir la collection</button></div>
+ </div>
+ <div class="scene" id="scene"><img src="assets/img/hero.jpg" alt=""></div></section>
+<div class="brands-strip" id="brands" style="padding:0;background:#000"><img src="assets/img/brands.jpg" alt="Marques de voitures disponibles" style="display:block;width:100%;max-width:2000px;margin:0 auto"></div>
+<section class="s" id="cars"><div class="container">
+ <div class="head"><div class="tabs" id="tabs"></div></div>
+ <div class="grid" id="grid"></div></div></section>
+<section class="s" id="services"><div class="container"><div class="eyebrow center">Notre écosystème</div><h2 class="title center">Des services <span>premium intégrés</span></h2><p class="lead center" style="margin:0 auto 40px">Du premier appel à la restitution, nous prenons soin de chaque détail de votre mobilité à Abidjan.</p>
+<div class="svc"><div><h4>Service avec chauffeur</h4><p>Des chauffeurs professionnels et discrets pour vos déplacements d'affaires, événements et transferts aéroport, dans tous nos véhicules.</p></div>
+<div><h4>Livraison &amp; récupération</h4><p>Votre voiture livrée à votre hôtel, résidence ou aéroport, et récupérée à la fin de votre location.</p></div>
+<div><h4>Assurance &amp; protection</h4><p>Options d'assurance complètes et assistance routière incluses dans chaque location.</p></div>
+<div><h4>Entreprises &amp; longue durée</h4><p>Formules mensuelles et annuelles sur mesure pour les entreprises, avec un interlocuteur dédié.</p></div></div></div></section>
+<section class="banner" id="about"><img class="rrimg" src="assets/img/banner.jpg" alt="Voiture de luxe">
+ 
+ <div class="glass"><h2>Leader de la location de supercars de luxe à Abidjan</h2><p>La première société de location de supercars d'Abidjan propose une sélection inégalée de véhicules de luxe, des Lamborghini et Ferrari aux Range Rover. Nous offrons des formules de location flexibles et un service client exceptionnel, ce qui fait de nous le premier choix pour louer des SUV, des voitures de sport et des véhicules de luxe. Nous aidons chacun à réaliser ses rêves d'enfant à des prix abordables par rapport aux autres loueurs. Louer une supercar est simple et sûr — réservez la vôtre dès aujourd'hui !</p><a href="#book">RÉSERVER</a></div></section>
+<section class="s"><div class="container"><div class="eyebrow">Le standard BCC</div><h2 class="title">Pourquoi <span>nous choisir</span></h2><br><div class="why"><div><i>01</i><h4>Sans caution</h4><p>Prenez le volant de la plupart des véhicules sans dépôt de garantie.</p></div><div><i>02</i><h4>Livraison offerte</h4><p>Livré à votre hôtel, résidence ou aéroport dans tout Abidjan.</p></div><div><i>03</i><h4>Conciergerie 24h/24</h4><p>Notre équipe est disponible sur WhatsApp et par téléphone à toute heure.</p></div><div><i>04</i><h4>Tarifs flexibles</h4><p>Formules journalières, hebdomadaires et mensuelles avec offres exclusives.</p></div></div></div></section>
+<section class="s" id="faq"><div class="container faq"><div class="eyebrow">Bon à savoir</div><h2 class="title">Questions <span>fréquentes</span></h2><br><div id="faqs"></div></div></section>
+<section class="ctaband"><div class="container"><div class="eyebrow center dark">Mobilité d'exception</div><h2>Conduisez sans compromis</h2><p>Rendez-nous visite ou contactez directement nos conseillers sur WhatsApp pour réserver votre prochain véhicule de luxe à Abidjan.</p><a class="ctabtn" href="https://wa.me/2250701311010" target="_blank">Contacter nos experts</a></div></section>
+<section class="s" id="book" style="padding-top:0"><div class="container"><div class="four" style="grid-template-columns:1fr"><div class="box book" style="min-height:auto;max-width:520px;margin:auto" id="bookbox"></div></div></div></section>
+<script src="assets/app.js"></script>
+<script>
+mount();
+const typesWith=TYPES.slice(1).filter(t=>CARS.some(c=>c.type==t));const tabs=['All',...typesWith];let cur='All',q='',brand='';
+document.getElementById('tabs').innerHTML=tabs.map(t=>`<button data-t="${t}" class="${t=='All'?'on':''}">${t=='All'?'Toutes':t}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.t;brand='';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x==b));draw()});
+function draw(){const l=CARS.filter(c=>(cur=='All'||c.type==cur)&&(!brand||c.brand==brand)&&(!q||(c.name+' '+c.brand+' '+c.type).toLowerCase().includes(q)));
+ document.getElementById('grid').innerHTML=l.length?l.map(carCard).join(''):'<p class="lead">Aucune voiture trouvée.</p>'}
+function applyFilter(){const f=JSON.parse(sessionStorage.getItem('filter')||'{}');if(f.type){cur=f.type=='Toutes les voitures'?'All':f.type}brand=f.brand||'';if(f.brand&&!f.type)cur='All';
+ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==cur));sessionStorage.removeItem('filter');draw()}
+document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();draw()};
+const goSearch=()=>{q=document.getElementById('q').value.trim().toLowerCase();try{sessionStorage.setItem('loc',document.getElementById('loc').value)}catch(e){}draw();const el=document.getElementById('cars');if(el)el.scrollIntoView({behavior:'smooth'})};
+document.getElementById('go').onclick=goSearch;document.getElementById('q').onkeydown=e=>{if(e.key=='Enter')goSearch()};
+document.getElementById('loc').onchange=()=>{try{sessionStorage.setItem('loc',document.getElementById('loc').value)}catch(e){}};
+draw();if(sessionStorage.getItem('filter'))applyFilter();
+document.getElementById('faqs').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+</script>
+<script src="assets/book.js"></script></body></html>
