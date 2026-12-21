@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png"><link rel="stylesheet" href="assets/style.css"></head><body>
 <main class="cp"><div class="container" id="root" style="width:min(1180px,94%)"></div></main>
-<script src="assets/app.js"></script><script src="assets/book.js"></script>
+<script src="assets/presta.js"></script><script src="assets/shop.js"></script><script src="assets/app.js"></script><script src="assets/book.js"></script>
 <script>
 mount();
 const id=new URLSearchParams(location.search).get('id');const c=CARS.find(x=>x.id==id)||CARS[3];
@@ -24,7 +24,7 @@ document.getElementById('root').innerHTML=`
  <span>0-100 km/h : <b>${String(c.zero).replace(".",",")} s</b></span><span>Transmission : <b>${c.drive}</b></span>
  <span>Carburant : <b>Essence</b></span><span>Bagages : <b>${c.lug}</b></span></div>
  <div class="ip"><div><small>Journalier</small><b>${c.daily} AED</b></div><div><small>Hebdomadaire</small><b>Sur demande</b></div><div><small>Mensuel</small><b>Sur demande</b></div></div>
- <div class="ib"><a class="wa" target="_blank" href="https://wa.me/${BRAND.wa}?text=${encodeURIComponent('Je souhaite louer '+c.name)}">WhatsApp</a><a href="tel:${BRAND.phone.replace(/\s/g,'')}">Appelez-nous</a><a class="bk" href="#cbook">Réserver</a></div></aside></div>
+ <div class="ib"><a class="wa" target="_blank" href="https://wa.me/${BRAND.wa}?text=${encodeURIComponent('Je souhaite louer '+c.name)}">WhatsApp</a><a href="tel:${BRAND.phone.replace(/\s/g,'')}">Appelez-nous</a><a class="bk" href="#cbook">Réserver</a></div><div class="ib" style="margin-top:12px"><button class="addc big" data-add="${c.id}">Ajouter au panier</button></div></aside></div>
 <div class="four">
  <div class="box"><h4>Documents requis</h4><h5 style="text-align:center;font-size:15px;margin-bottom:12px">Pour les touristes aux Émirats :</h5><ul><li>Passeport</li><li>Permis de conduire de votre pays</li><li>Permis de conduire international</li></ul><div class="gap"></div><h5 style="text-align:center">Pour les résidents des Émirats :</h5><ul><li>Permis de conduire des Émirats</li><li>Emirates ID (UAE Pass accepté selon les cas)</li></ul></div>
  <div class="box"><h4>Conditions de location</h4><ul><li><b>Âge :</b> Plus de 18 ans</li><li><b>Carburant :</b> Le véhicule doit être restitué avec le même niveau de carburant qu'à la livraison</li><li><b>Salik :</b> 6 AED + TVA ou 8 AED + TVA par passage Salik (selon le tarif applicable).</li></ul><div class="gap"></div><h4 style="margin-bottom:8px">Sans caution</h4><ul><li>Les clients de 18 à 23 ans doivent verser une caution remboursable.</li><li>La caution est restituée sous 10 jours ouvrés après le retour du véhicule</li></ul></div>
