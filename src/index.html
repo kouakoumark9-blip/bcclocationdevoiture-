@@ -12,7 +12,6 @@
  <div class="scene" id="scene"><img src="assets/img/hero.jpg" alt=""></div></section>
 <div class="brands-strip" id="brands" style="padding:0;background:#000"><img src="assets/img/brands.jpg" alt="Marques de voitures disponibles" style="display:block;width:100%;max-width:2000px;margin:0 auto"></div>
 <section class="s" id="cars"><div class="container">
- <div class="head"><div class="tabs" id="tabs"></div></div>
  <div class="shopbar"><span id="rcount"></span><label>Trier par <select id="sort"><option value="">Pertinence</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option><option value="az">Nom A–Z</option></select></label></div>
  <div class="grid" id="grid"></div></div></section>
 <section class="s" id="prestations"><div class="container"><div class="eyebrow center">Nos prestations</div><h2 class="title center">Un service <span>complet</span> pour vos déplacements</h2><p class="lead center" style="margin:0 auto 40px">Location, vente, missions, conciergerie, gestion de flotte et chauffeurs : découvrez chacune de nos prestations.</p><div class="pgrid" id="pgrid"></div></div></section>
@@ -33,7 +32,7 @@
 mount();
 document.getElementById("pgrid").innerHTML=PRESTAS.map(p=>`<a class="pcard" href="${prestaLink(p.id)}"><img src="${imgUrl(p.img)}" alt="${p.name}" loading="lazy"><div><h3>${p.name}</h3><p>${p.tag}</p><em>Découvrir →</em></div></a>`).join("");
 const typesWith=TYPES.slice(1).filter(t=>CARS.some(c=>c.type==t));const tabs=['All',...typesWith];let cur='All',q='',brand='';
-document.getElementById('tabs').innerHTML=tabs.map(t=>`<button data-t="${t}" class="${t=='All'?'on':''}">${t=='All'?'Toutes':t}</button>`).join('');
+const tabsEl=document.getElementById('tabs');if(tabsEl)tabsEl.innerHTML=tabs.map(t=>`<button data-t="${t}" class="${t=='All'?'on':''}">${t=='All'?'Toutes':t}</button>`).join('');
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.t;brand='';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x==b));draw()});
 let so='';
 function draw(){const l=CARS.filter(c=>(cur=='All'||c.type==cur)&&(!brand||c.brand==brand)&&(!q||(c.name+' '+c.brand+' '+c.type).toLowerCase().includes(q)));
